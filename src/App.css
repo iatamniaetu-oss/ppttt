@@ -3,15 +3,15 @@
 }
 
 .presentation-main {
-  transition: padding 240ms ease;
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .presentation-main--framed {
-  padding: 4.8rem 1rem 1rem;
+  padding: 3.35rem 0.55rem 0.55rem;
 }
 
 .presentation-main--immersive {
-  padding: 0.75rem;
+  padding: 0.18rem;
 }
 
 .presentation-stage {
@@ -22,47 +22,47 @@
 }
 
 .presentation-stage--framed {
-  width: min(100%, calc((100vh - 6rem) * 16 / 9), 1500px);
+  width: min(99vw, calc((100vh - 3.9rem) * 16 / 9), 1760px);
 }
 
 .presentation-stage--immersive {
-  width: min(100%, calc((100vh - 1.5rem) * 16 / 9), 1660px);
+  width: min(99.65vw, calc((100vh - 0.36rem) * 16 / 9), 1920px);
 }
 
 @media (min-width: 768px) {
   .presentation-main--framed {
-    padding: 5.25rem 1.25rem 1.25rem;
+    padding: 3.5rem 0.7rem 0.7rem;
   }
 
   .presentation-main--immersive {
-    padding: 0.9rem;
+    padding: 0.22rem;
   }
 }
 
 @media (min-width: 1024px) {
   .presentation-main--framed {
-    padding: 5.7rem 2rem 1.4rem;
+    padding: 3.65rem 0.9rem 0.75rem;
   }
 
   .presentation-main--immersive {
-    padding: 1rem 1.1rem;
+    padding: 0.25rem 0.35rem;
   }
 
   .presentation-stage--framed {
-    width: min(100%, calc((100vh - 6.9rem) * 16 / 9), 1520px);
+    width: min(98.5vw, calc((100vh - 4.35rem) * 16 / 9), 1780px);
   }
 }
 
 @media (min-width: 1280px) {
   .presentation-main--framed {
-    padding: 6.3rem 3.5rem 1.8rem;
+    padding: 3.85rem 1.2rem 0.95rem;
   }
 
   .presentation-main--immersive {
-    padding: 1rem 1.25rem;
+    padding: 0.32rem 0.45rem;
   }
 
   .presentation-stage--framed {
-    width: min(100%, calc((100vh - 7.8rem) * 16 / 9), 1540px);
+    width: min(98vw, calc((100vh - 4.8rem) * 16 / 9), 1820px);
   }
 }

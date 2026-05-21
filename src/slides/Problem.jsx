@@ -16,59 +16,49 @@ const ICONS = {
 function Problem() {
   return (
     <div className="deck-slide">
-      <div className="deck-grid grid-cols-[0.78fr_1.22fr] items-center">
-        <div className="flex h-full flex-col justify-between gap-4">
+      <div className="deck-grid grid-cols-[1.05fr_0.95fr] items-center">
+        <div className="flex h-full flex-col justify-center">
           <SectionTitle eyebrow={page.sectionTitle.eyebrow} kicker={page.sectionTitle.kicker} title={page.sectionTitle.title} />
-
-          <GlassCard className="p-4 xl:p-5" subtle>
-            <p className="text-sm font-semibold text-safarii-gold">{page.coreMessage.title}</p>
-            <p className="mt-3 text-[1.02rem] leading-7 text-safarii-ivory xl:text-[1.14rem] xl:leading-8">{page.coreMessage.text}</p>
-          </GlassCard>
+          <p className="mt-10 max-w-4xl border-r-2 border-safarii-gold/70 pr-6 text-[clamp(1.25rem,1.25vw,1.8rem)] leading-[1.8] text-safarii-ivory">
+            {page.coreMessage.text}
+          </p>
         </div>
 
-        <div className="grid h-full grid-cols-2 gap-3 xl:gap-4">
-          <GlassCard className="p-4 xl:p-5">
-            <p className="mb-4 text-sm font-semibold text-safarii-gold">{page.columns.problemTitle}</p>
-            <div className="space-y-3">
-              {page.problems.map((item) => {
-                const Icon = ICONS[item.icon]
-
-                return (
-                  <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.04] p-4" key={item.title}>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-safarii-gold/10 text-safarii-gold">
-                        <Icon size={20} strokeWidth={1.8} />
-                      </div>
-                      <h2 className="text-[1rem] font-semibold text-safarii-ivory xl:text-[1.1rem]">{item.title}</h2>
+        <GlassCard className="p-7 xl:p-9">
+          <div className="grid h-full grid-cols-2 gap-7">
+            <div className="flex flex-col justify-between">
+              <p className="text-sm font-semibold text-safarii-gold">{page.columns.problemTitle}</p>
+              <div className="mt-8 space-y-7">
+                {page.problems.slice(0, 3).map((item) => {
+                  const Icon = ICONS[item.icon]
+                  return (
+                    <div key={item.title}>
+                      <Icon className="mb-3 text-safarii-gold" size={24} strokeWidth={1.65} />
+                      <h2 className="text-2xl font-semibold text-safarii-ivory">{item.title}</h2>
+                      <p className="mt-3 text-[1rem] leading-8 text-safarii-smoke">{item.text}</p>
                     </div>
-                    <p className="mt-3 text-[0.95rem] leading-7 text-safarii-smoke xl:text-[1rem] xl:leading-8">{item.text}</p>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
-          </GlassCard>
 
-          <GlassCard className="p-4 xl:p-5">
-            <p className="mb-4 text-sm font-semibold text-safarii-mint">{page.columns.solutionTitle}</p>
-            <div className="space-y-3">
-              {page.solutions.map((item) => {
-                const Icon = ICONS[item.icon]
-
-                return (
-                  <div className="rounded-[1.2rem] border border-safarii-mint/15 bg-safarii-mint/[0.06] p-4" key={item.title}>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-safarii-mint/12 text-safarii-mint">
-                        <Icon size={20} strokeWidth={1.8} />
-                      </div>
-                      <h2 className="text-[1rem] font-semibold text-safarii-ivory xl:text-[1.1rem]">{item.title}</h2>
+            <div className="flex flex-col justify-between border-r border-white/10 pr-7">
+              <p className="text-sm font-semibold text-safarii-mint">{page.columns.solutionTitle}</p>
+              <div className="mt-8 space-y-7">
+                {page.solutions.slice(0, 3).map((item) => {
+                  const Icon = ICONS[item.icon]
+                  return (
+                    <div key={item.title}>
+                      <Icon className="mb-3 text-safarii-mint" size={24} strokeWidth={1.65} />
+                      <h2 className="text-2xl font-semibold text-safarii-ivory">{item.title}</h2>
+                      <p className="mt-3 text-[1rem] leading-8 text-safarii-smoke">{item.text}</p>
                     </div>
-                    <p className="mt-3 text-[0.95rem] leading-7 text-safarii-smoke xl:text-[1rem] xl:leading-8">{item.text}</p>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
-          </GlassCard>
-        </div>
+          </div>
+        </GlassCard>
       </div>
     </div>
   )

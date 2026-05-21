@@ -13,32 +13,36 @@ const ICONS = {
 }
 
 function Innovation() {
+  const lead = page.pillars[0]
+  const LeadIcon = ICONS[lead.icon]
+
   return (
     <div className="deck-slide">
-      <div className="deck-grid grid-cols-[0.84fr_1.16fr] items-center">
-        <div className="flex h-full flex-col justify-between gap-4">
-          <SectionTitle eyebrow={page.sectionTitle.eyebrow} kicker={page.sectionTitle.kicker} title={page.sectionTitle.title} />
+      <div className="deck-grid grid-cols-[0.9fr_1.1fr] items-center">
+        <SectionTitle eyebrow={page.sectionTitle.eyebrow} kicker={page.sectionTitle.kicker} title={page.sectionTitle.title} />
 
-          <GlassCard className="p-4 xl:p-5" subtle>
-            <p className="text-sm font-semibold text-safarii-gold">{page.summary.title}</p>
-            <p className="mt-3 text-[1rem] leading-7 text-safarii-ivory xl:text-[1.1rem] xl:leading-8">{page.summary.text}</p>
+        <div className="grid h-full grid-rows-[1.15fr_0.85fr] gap-6">
+          <GlassCard className="flex flex-col justify-between p-8 xl:p-10">
+            <LeadIcon className="text-safarii-mint" size={36} strokeWidth={1.5} />
+            <div>
+              <p className="text-sm font-semibold text-safarii-mint">{page.summary.title}</p>
+              <h2 className="mt-4 text-[clamp(2.1rem,2.8vw,4.3rem)] font-semibold leading-tight text-safarii-ivory">{lead.title}</h2>
+              <p className="mt-5 max-w-2xl text-[1.18rem] leading-9 text-safarii-smoke">{lead.text}</p>
+            </div>
           </GlassCard>
-        </div>
 
-        <div className="grid grid-cols-2 gap-3 xl:gap-4">
-          {page.pillars.map((item) => {
-            const Icon = ICONS[item.icon]
-
-            return (
-              <GlassCard className="p-4 xl:p-5" key={item.title}>
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-safarii-mint/12 text-safarii-mint">
-                  <Icon size={24} strokeWidth={1.8} />
-                </div>
-                <h2 className="text-[1.05rem] font-semibold text-safarii-ivory xl:text-[1.2rem]">{item.title}</h2>
-                <p className="mt-3 text-[0.95rem] leading-7 text-safarii-smoke xl:text-[1rem] xl:leading-8">{item.text}</p>
-              </GlassCard>
-            )
-          })}
+          <div className="grid grid-cols-3 gap-4">
+            {page.pillars.slice(1, 4).map((item) => {
+              const Icon = ICONS[item.icon]
+              return (
+                <GlassCard className="p-5" key={item.title} subtle>
+                  <Icon className="mb-5 text-safarii-gold" size={24} strokeWidth={1.65} />
+                  <h3 className="text-xl font-semibold text-safarii-ivory">{item.title}</h3>
+                  <p className="mt-3 text-[0.98rem] leading-7 text-safarii-smoke">{item.text}</p>
+                </GlassCard>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>

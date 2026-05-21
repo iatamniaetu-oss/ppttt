@@ -8,9 +8,9 @@ import './App.css'
 const slideVariants = {
   enter: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? 56 : -56,
-    scale: 0.985,
-    filter: 'blur(10px)',
+    x: direction > 0 ? 34 : -34,
+    scale: 0.992,
+    filter: 'blur(8px)',
   }),
   center: {
     opacity: 1,
@@ -20,9 +20,9 @@ const slideVariants = {
   },
   exit: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? -40 : 40,
-    scale: 0.99,
-    filter: 'blur(8px)',
+    x: direction > 0 ? -26 : 26,
+    scale: 0.996,
+    filter: 'blur(6px)',
   }),
 }
 
@@ -102,8 +102,8 @@ function App() {
 
   return (
     <div className="presentation-frame cinematic-shell relative h-screen w-screen overflow-hidden" dir="rtl">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:80px_80px] opacity-20" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/50 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(120,245,189,0.13),transparent_28%),radial-gradient(circle_at_84%_10%,rgba(216,179,92,0.08),transparent_24%),linear-gradient(135deg,#020604_0%,#06130e_48%,#020604_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/55 to-transparent" />
 
       <TopNav
         currentIndex={activeIndex}
@@ -135,7 +135,7 @@ function App() {
               exit="exit"
               initial="enter"
               transition={{
-                duration: 0.42,
+                duration: 0.46,
                 ease: [0.22, 1, 0.36, 1],
               }}
               variants={slideVariants}

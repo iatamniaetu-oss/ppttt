@@ -1,158 +1,142 @@
 import { motion } from 'framer-motion'
-import { BusFront, GraduationCap, MapPinned, Users2 } from 'lucide-react'
-import logoPlaceholder from '../assets/logo/logo-placeholder.svg'
+import {
+  Award,
+  BarChart3,
+  Boxes,
+  CircleDollarSign,
+  GraduationCap,
+  Lightbulb,
+  MapPinned,
+  Presentation,
+  Route,
+  Users2,
+} from 'lucide-react'
+import logoMark from '../assets/logo/LOGO.png'
+import logoName from '../assets/logo/LOGO NAME.png'
 import GlassCard from '../components/GlassCard'
-import SectionTitle from '../components/SectionTitle'
 import { getPageContent } from '../data/content'
 
 const page = getPageContent('cover')
 
+const agendaItems = [
+  { number: '01', title: 'العنوان والهوية', icon: Presentation },
+  { number: '02', title: 'المشكلة والحل', icon: MapPinned },
+  { number: '03', title: 'الجوانب الابتكارية', icon: Lightbulb },
+  { number: '04', title: 'تحليل السوق والمنافسة', icon: BarChart3 },
+  { number: '05', title: 'خطة الإنتاج والتنظيم', icon: Boxes },
+  { number: '06', title: 'التكاليف والإيرادات', icon: CircleDollarSign },
+  { number: '07', title: 'نموذج الأعمال التجاري BMC', icon: Route },
+  { number: '08', title: 'النموذج الأولي Prototype', icon: Boxes },
+  { number: '09', title: 'الشهادات والأنشطة', icon: Award },
+]
+
 function Cover() {
   return (
-    <div className="deck-slide !px-4 !py-4 lg:!px-6 lg:!py-6 xl:!px-8 xl:!py-7 overflow-y-auto sm:overflow-hidden">
-      <div className="deck-grid grid-cols-1 items-stretch sm:grid-cols-[0.94fr_1.06fr] sm:items-center">
-        <div className="relative h-full overflow-hidden rounded-[1.8rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(120,245,189,0.12),transparent_28%),linear-gradient(180deg,rgba(6,16,12,0.88),rgba(4,10,8,0.96))] p-4 sm:p-5 lg:p-6 xl:p-8">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_78%,rgba(120,245,189,0.18),transparent_20%),radial-gradient(circle_at_78%_18%,rgba(216,179,92,0.12),transparent_22%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
-
+    <div className="deck-slide !px-5 !py-5 xl:!px-7 xl:!py-6">
+      <div className="relative z-10 grid h-full grid-cols-[0.78fr_1.02fr_0.92fr] gap-5 xl:gap-7">
+        <div className="relative min-h-0 overflow-hidden rounded-[1.7rem] border border-white/10 bg-[radial-gradient(circle_at_42%_22%,rgba(120,245,189,0.18),transparent_34%),linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-6">
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] opacity-25" />
           <div className="relative z-10 flex h-full flex-col justify-between">
-            <div className="flex items-start justify-between gap-4">
-              <div className="asset-plate w-[10.5rem] p-3 sm:w-[11.5rem]">
-                <img alt="Safarii logo placeholder" className="h-14 w-full object-contain sm:h-16" src={logoPlaceholder} />
-              </div>
-              <span className="eyebrow-chip">
-                <MapPinned className="ml-2" size={16} strokeWidth={1.8} />
-                {page.chipLabel}
-              </span>
+            <div className="flex items-center gap-4">
+              <img alt="Safarii logo" className="h-20 w-20 object-contain" src={logoMark} />
+              <img alt="Safarii name" className="h-16 max-w-[13rem] object-contain" src={logoName} />
             </div>
 
-            <div className="relative mx-auto mt-3 flex h-[14rem] w-full max-w-[34rem] items-end justify-center sm:mt-4 sm:h-[17rem] lg:h-[21rem] xl:h-[26rem]">
-              <motion.div
-                animate={{ opacity: [0.55, 1, 0.55], scale: [1, 1.04, 1] }}
-                className="absolute bottom-3 h-28 w-28 rounded-full border border-safarii-mint/30 bg-safarii-mint/10 blur-md"
-                transition={{ duration: 4.8, repeat: Infinity }}
-              />
-              <motion.div
-                animate={{ opacity: [0.24, 0.46, 0.24] }}
-                className="absolute bottom-0 h-10 w-[78%] rounded-full border border-safarii-mint/35"
-                transition={{ duration: 3.6, repeat: Infinity }}
-              />
-              <motion.div
-                animate={{ opacity: [0.16, 0.35, 0.16], scale: [1, 1.03, 1] }}
-                className="absolute bottom-[-0.3rem] h-20 w-[92%] rounded-full border border-safarii-mint/20"
-                transition={{ duration: 4.4, repeat: Infinity }}
-              />
-
-              <svg className="absolute inset-0 h-full w-full" fill="none" viewBox="0 0 520 360">
+            <div className="relative h-[62%]">
+              <svg className="absolute inset-0 h-full w-full" fill="none" viewBox="0 0 420 520">
                 <motion.path
-                  animate={{ pathLength: [0.18, 1, 1] }}
-                  d="M470 34C418 72 402 101 372 130C327 174 282 166 244 198C210 226 203 262 170 291C146 311 117 316 76 317"
+                  animate={{ pathLength: [0.08, 1, 1] }}
+                  d="M72 420C88 318 132 282 190 246C258 204 260 134 346 88"
                   initial={{ pathLength: 0 }}
-                  stroke="rgba(120,245,189,0.86)"
-                  strokeDasharray="7 12"
+                  stroke="rgba(120,245,189,0.8)"
                   strokeLinecap="round"
-                  strokeWidth="4"
-                  transition={{ duration: 2.5, ease: 'easeInOut' }}
+                  strokeWidth="5"
+                  transition={{ duration: 2.8, ease: 'easeInOut' }}
                 />
-                <motion.path
-                  animate={{ opacity: [0.2, 0.55, 0.2] }}
-                  d="M470 34C418 72 402 101 372 130C327 174 282 166 244 198C210 226 203 262 170 291C146 311 117 316 76 317"
-                  initial={{ opacity: 0.2 }}
-                  stroke="rgba(216,179,92,0.34)"
+                <path
+                  d="M72 420C88 318 132 282 190 246C258 204 260 134 346 88"
+                  stroke="rgba(216,179,92,0.22)"
                   strokeLinecap="round"
-                  strokeWidth="16"
-                  transition={{ duration: 4.2, repeat: Infinity }}
+                  strokeWidth="22"
                 />
               </svg>
 
-              {page.points.map((point) => (
-                <motion.div
-                  animate={{ opacity: [0.55, 1, 0.55], scale: [1, 1.05, 1] }}
-                  className={`absolute ${point.position}`}
-                  key={point.label}
-                  transition={{ duration: 3.4, repeat: Infinity }}
-                >
-                  <div className="h-3.5 w-3.5 rounded-full bg-safarii-mint shadow-[0_0_18px_rgba(120,245,189,0.8)]" />
-                  <p className="mt-2 text-xs text-safarii-smoke">{point.label}</p>
-                </motion.div>
+              {[
+                ['right-8 top-12', 'طلب'],
+                ['left-14 top-1/2', 'عرض'],
+                ['right-16 bottom-12', 'حجز'],
+              ].map(([position, label]) => (
+                <div className={`absolute ${position}`} key={label}>
+                  <div className="h-3 w-3 rounded-full bg-safarii-mint shadow-[0_0_20px_rgba(120,245,189,0.7)]" />
+                  <p className="mt-2 text-xs text-safarii-smoke">{label}</p>
+                </div>
               ))}
+            </div>
 
-              <motion.div
-                animate={{
-                  x: [16, -8, -38, -76, -120, -164, -202, -238],
-                  y: [8, 22, 44, 70, 98, 134, 168, 186],
-                }}
-                className="absolute right-6 top-6 sm:right-10 sm:top-8 lg:right-16"
-                transition={{ duration: 8.2, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
-              >
-                <div className="flex h-16 w-24 items-center justify-center rounded-[1.5rem] border border-safarii-mint/25 bg-[linear-gradient(180deg,rgba(5,18,13,0.96),rgba(9,30,22,0.96))] text-safarii-mint shadow-[0_20px_45px_rgba(0,0,0,0.42)] xl:h-20 xl:w-28">
-                  <BusFront size={34} strokeWidth={1.75} />
-                </div>
-              </motion.div>
-
-              <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[28rem] items-center justify-between rounded-[1.4rem] border border-white/10 bg-black/30 px-4 py-3 backdrop-blur-xl">
-                <div>
-                  <p className="text-xs text-safarii-smoke">{page.bottomStats.experienceLabel}</p>
-                  <p className="mt-1 text-sm font-semibold text-safarii-ivory">{page.bottomStats.experienceValue}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-safarii-smoke">{page.bottomStats.impactLabel}</p>
-                  <p className="mt-1 text-sm font-semibold text-safarii-ivory">{page.bottomStats.impactValue}</p>
-                </div>
-              </div>
+            <div className="rounded-[1.2rem] border border-white/10 bg-black/16 p-4 backdrop-blur">
+              <p className="text-sm text-safarii-smoke">{page.cards.projectTitleLabel}</p>
+              <p className="mt-2 text-[1.04rem] font-semibold leading-7 text-safarii-ivory">{page.cards.projectTitle}</p>
             </div>
           </div>
         </div>
 
-        <div className="flex h-full min-h-0 flex-col gap-4">
-          <SectionTitle eyebrow={page.sectionTitle.eyebrow} kicker={page.sectionTitle.kicker} title={page.sectionTitle.title} />
+        <div className="flex min-h-0 flex-col justify-between">
+          <div>
+            <p className="eyebrow-chip mb-5">{page.sectionTitle.eyebrow}</p>
+            <h1 className="max-w-[54rem] text-balance text-[clamp(3.2rem,5.4vw,7rem)] font-semibold leading-[0.98] text-safarii-ivory">
+              {page.sectionTitle.title}
+            </h1>
+            <p className="mt-6 max-w-3xl text-[clamp(1.08rem,1vw,1.45rem)] leading-[1.75] text-safarii-smoke">
+              {page.sectionTitle.kicker}
+            </p>
+          </div>
 
-          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1 lg:overflow-visible lg:pr-0">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <GlassCard className="p-4 sm:p-5 xl:p-6">
-                <p className="text-sm font-semibold text-safarii-mint">{page.cards.projectTitleLabel}</p>
-                <p className="mt-3 text-[1.08rem] leading-8 text-safarii-ivory xl:text-[1.25rem] xl:leading-9">{page.cards.projectTitle}</p>
-              </GlassCard>
-              <GlassCard className="p-4 sm:p-5 xl:p-6">
-                <p className="text-sm font-semibold text-safarii-mint">{page.cards.brandLabel}</p>
-                <p className="rtl-mix mt-3 text-[1.08rem] leading-8 text-safarii-ivory xl:text-[1.25rem] xl:leading-9" dir="rtl">
-                  <span className="ltr-inline">{page.cards.brandName}</span>
-                </p>
-              </GlassCard>
-            </div>
-
-            <GlassCard className="p-4 sm:p-5 xl:p-6">
+          <div className="grid grid-cols-2 gap-4">
+            <GlassCard className="p-4 xl:p-5" subtle>
               <div className="mb-3 flex items-center gap-3">
-                <Users2 className="text-safarii-gold" size={20} strokeWidth={1.8} />
+                <Users2 className="text-safarii-gold" size={18} strokeWidth={1.7} />
                 <p className="text-sm font-semibold text-safarii-gold">{page.cards.teamLabel}</p>
               </div>
-              <div className="grid grid-cols-1 gap-2.5 text-[0.98rem] leading-7 text-safarii-ivory sm:grid-cols-2 xl:text-[1.05rem] xl:leading-8">
-                {page.cards.teamMembers.map((member) => (
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-2.5" key={member}>
-                    {member}
-                  </div>
-                ))}
-              </div>
+              <p className="text-[0.95rem] leading-7 text-safarii-ivory">{page.cards.teamMembers.join('، ')}</p>
             </GlassCard>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-              <GlassCard className="p-4 sm:p-5 xl:p-6" subtle>
-                <div className="mb-3 flex items-center gap-3">
-                  <GraduationCap className="text-safarii-mint" size={20} strokeWidth={1.8} />
-                  <p className="text-sm font-semibold text-safarii-mint">{page.cards.supervisorsLabel}</p>
-                </div>
-                {page.cards.supervisors.map((line) => (
-                  <p className="text-[0.98rem] leading-7 text-safarii-ivory xl:text-[1.05rem] xl:leading-8" key={line}>
-                    {line}
-                  </p>
-                ))}
-              </GlassCard>
+            <GlassCard className="p-4 xl:p-5" subtle>
+              <div className="mb-3 flex items-center gap-3">
+                <GraduationCap className="text-safarii-mint" size={18} strokeWidth={1.7} />
+                <p className="text-sm font-semibold text-safarii-mint">{page.cards.supervisorsLabel}</p>
+              </div>
+              {page.cards.supervisors.map((line) => (
+                <p className="text-[0.98rem] leading-7 text-safarii-ivory" key={line}>
+                  {line}
+                </p>
+              ))}
+            </GlassCard>
+          </div>
+        </div>
 
-              <GlassCard className="p-4 sm:p-5 xl:p-6" subtle>
-                <p className="text-sm font-semibold text-safarii-gold">{page.cards.identityLabel}</p>
-                <p className="mt-3 text-[0.98rem] leading-7 text-safarii-ivory xl:text-[1.05rem] xl:leading-8">{page.cards.identityText}</p>
-              </GlassCard>
-            </div>
+        <div className="min-h-0 rounded-[1.7rem] border border-white/10 bg-white/[0.035] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-xl">
+          <div className="mb-5 flex items-center justify-center gap-4">
+            <div className="h-px flex-1 bg-gradient-to-l from-safarii-mint/70 to-transparent" />
+            <h2 className="text-[clamp(1.6rem,2vw,2.45rem)] font-semibold text-safarii-ivory">محتوى العرض</h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-safarii-mint/70 to-transparent" />
+          </div>
+
+          <div className="grid h-[calc(100%-4.5rem)] min-h-0 grid-rows-9 gap-2.5">
+            {agendaItems.map((item) => {
+              const Icon = item.icon
+              return (
+                <div
+                  className="grid min-h-0 grid-cols-[2.7rem_1fr_3.1rem] items-center gap-3 rounded-[1rem] border border-white/9 bg-white/[0.028] px-3"
+                  key={item.number}
+                >
+                  <Icon className="text-safarii-smoke" size={22} strokeWidth={1.7} />
+                  <p className="truncate text-[1rem] font-semibold text-safarii-ivory xl:text-[1.08rem]">{item.title}</p>
+                  <div className="flex h-9 w-11 items-center justify-center rounded-full border border-safarii-mint/25 bg-safarii-mint/10 font-mono text-sm font-semibold text-safarii-mint">
+                    {item.number}
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
